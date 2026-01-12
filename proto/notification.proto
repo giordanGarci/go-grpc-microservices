@@ -1,0 +1,26 @@
+syntax = "proto3";
+
+package notification;
+
+option go_package = "./pb";
+
+service NotificationService {
+    rpc StreamNotification(SubscribeRequest) returns (stream NotificationMessage);
+    rpc PublishNotification(PublishRequest) returns (PublishResponse);
+}
+
+message SubscribeRequest {
+    string client_id = 1;
+}
+
+message NotificationMessage {
+    string content = 2;
+}
+message PublishRequest {
+    string client_id = 1;
+    string content = 2;
+}
+
+message PublishResponse {
+    bool success = 1;
+}
